@@ -1,0 +1,26 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+node_modules/
+/lib/
+dist/
+*.log
+
+# 本地 opentdx 网关运行产物
+gateway/*.pid
+gateway/*.log.*
+gateway/state/
+
+# tsc composite build info
+*.tsbuildinfo
+
+# 发布打包的临时目录（scripts/release-asset.mjs 产出，随手可重建）
+/.release/
+
+# 真机截图工作目录（十几 MB，且可一条命令重建：acceptance/shots.mjs、acceptance/readme-shots.mjs）
+# README 真正引用的那几张已入库在 docs/images/
+acceptance/shots/
+acceptance/shots-readme/
+# 探针实例的临时出图目录（同样一条命令可重建；名字里带端口号，如 shots-3099）
+acceptance/shots-*/
+
+# 快讯源探测器的原始抓取结果（重跑 scripts/news-source-probe.mjs 可得；结论已写进文档）
+news-probe.json

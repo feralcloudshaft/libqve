@@ -1,0 +1,89 @@
+{
+  "name": "@lisonevf/dsh-stock-panel",
+  "version": "1.6.0",
+  "private": false,
+  "description": "A股盯盘执行台 — DSH Web 插件（官方 conversation.view 视图标签「A股工作台」：复盘/作战/行情/自挖板块 + AI 一键研判）",
+  "type": "module",
+  "main": "./lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "immediately": false
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "lib/index.js",
+    "lib/index-*.d.ts",
+    "lib/client.js",
+    "lib/*.js.map",
+    "lib/types/**/*.d.ts"
+  ],
+  "dependencies": {
+    "iconv-lite": "^0.6.3",
+    "lightweight-charts": "^4.2.0",
+    "lucide-react": "^0.439.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.24.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "postcss": "^8.4.45",
+    "tailwindcss": "^3.4.10",
+    "tailwindcss-animate": "^1.0.7",
+    "tsdown": "0.13.0",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.70.0"
+  },
+  "scripts": {
+    "build": "tsdown -c tsdown.config.ts && node scripts/build-client.mjs && node scripts/postbuild-dts.mjs",
+    "prepare": "pnpm build",
+    "watch": "tsdown --watch",
+    "smoke:view": "node scripts/smoke-client-view.mjs",
+    "smoke:ai": "node scripts/smoke-ai-contract.mjs",
+    "smoke:host": "node scripts/smoke-host-state.mjs",
+    "smoke:naming": "node scripts/smoke-naming.mjs",
+    "smoke:concept": "node scripts/smoke-concept-classes.mjs",
+    "lint": "eslint src scripts --max-warnings 0",
+    "lint:fix": "eslint src scripts --fix",
+    "test": "node scripts/unit.mjs",
+    "budget": "node scripts/budget.mjs",
+    "budget:update": "node scripts/budget.mjs --update",
+    "guard:budget": "node scripts/budget.mjs --check",
+    "guard:ux": "node scripts/ux-contract.mjs",
+    "guard:density": "node scripts/ux-density.mjs --check",
+    "density": "node scripts/ux-density.mjs",
+    "guard:contrast": "node scripts/contrast.mjs --check",
+    "contrast": "node scripts/contrast.mjs",
+    "guard": "node scripts/budget.mjs --check && node scripts/ux-contract.mjs && node scripts/ux-density.mjs --check && node scripts/contrast.mjs --check",
+    "verify:live": "node scripts/verify-live.mjs",
+    "verify:domain": "node scripts/verify-state-domain.mjs",
+    "report:bundle": "node scripts/bundle-report.mjs --minify",
+    "concept:sweep": "node scripts/concept-sweep.mjs",
+    "concept:stability": "node scripts/concept-stability.mjs",
+    "release:asset": "node scripts/release-asset.mjs"
+  }
+}
